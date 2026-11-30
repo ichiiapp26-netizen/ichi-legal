@@ -1,29 +1,61 @@
+/* Ichi brand tokens, matching the app (src/theme/colors.ts in the Ichi repo).
+   Vermilion is for actions and links only, never decoration. */
 :root {
   --bg: #F8F6F1; --surface: #FFFFFF; --text: #1E2329; --muted: #646C77;
-  --primary: #24324A; --accent: #C4412F; --line: #E4E6E8;
+  --primary: #24324A; --primary-soft: #E7ECF5; --accent: #C4412F; --on-accent: #FFFFFF;
+  --line: #E4E6E8; --binding: #24324A;
+  --serif: Georgia, "Times New Roman", serif;
+  --mincho: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", "Noto Serif CJK JP", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
   :root { --bg: #11161D; --surface: #19212B; --text: #F3F1EB; --muted: #AAB1BA;
-          --primary: #DCE4F2; --accent: #E45D4D; --line: #2A333F; }
+          --primary: #DCE4F2; --primary-soft: #223047; --accent: #E45D4D; --on-accent: #11161D;
+          --line: #2A333F; --binding: #2E3E5A; }
 }
+
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--text);
-  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif; }
-main { max-width: 680px; margin: 0 auto; padding: 32px 20px 64px; }
-h1, h2 { font-family: Georgia, "Times New Roman", serif; color: var(--primary); line-height: 1.25; }
-h1 { font-size: 2.1rem; margin: 0 0 4px; }
-h2 { font-size: 1.35rem; margin: 2.2rem 0 0.6rem; }
-h3 { font-size: 1.05rem; margin: 1.5rem 0 0.4rem; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 var(--sans); }
+
+a { color: var(--accent); text-underline-offset: 0.18em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* Header and footer, shared by every page */
+.site-header, main, .site-footer { max-width: 680px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+.site-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 4px 16px; padding-top: 22px; padding-bottom: 14px; }
+.wordmark { font-family: var(--serif); font-weight: 700; font-size: 1.3rem; color: var(--primary); text-decoration: none; }
+.wordmark span { font-family: var(--mincho); font-weight: 600; margin-left: 0.2em; }
+.site-nav { display: flex; gap: 18px; font-size: 0.95rem; }
+.site-nav a { color: var(--muted); text-decoration: none; padding: 8px 0; }
+.site-nav a:hover { color: var(--primary); }
+.site-nav a[aria-current="page"] { color: var(--primary); text-decoration: underline;
+  text-decoration-color: var(--line); text-decoration-thickness: 2px; }
+.site-footer { color: var(--muted); font-size: 0.9rem; padding-bottom: 48px; }
+.site-footer p { margin: 0; max-width: none; border-top: 1px solid var(--line); padding-top: 1.25rem; }
+.site-footer a { color: inherit; }
+
+/* Reading pages (privacy, terms) */
+main { padding-top: 16px; padding-bottom: 48px; }
+h1, h2 { font-family: var(--serif); color: var(--primary); line-height: 1.2; font-weight: 700; }
+h1 { font-size: clamp(2rem, 7vw, 2.6rem); letter-spacing: -0.01em; margin: 0 0 6px; }
+h2 { font-size: 1.4rem; margin: 2.6rem 0 0.6rem; }
+h3 { font-size: 1.05rem; margin: 1.6rem 0 0.4rem; }
 p, li { max-width: 65ch; }
-a { color: var(--accent); }
-.meta { color: var(--muted); margin: 0 0 1.5rem; }
-.summary { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 4px 20px; }
-.table-wrap { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; background: var(--surface); border-radius: 12px; overflow: hidden; }
-th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
-th { color: var(--muted); font-weight: 600; }
+li + li { margin-top: 0.35rem; }
+.meta { color: var(--muted); margin: 0 0 2rem; }
+.summary { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 4px 24px 8px; }
+.summary h2 { margin-top: 1.2rem; font-size: 1.2rem; }
+.summary ul { padding-left: 1.1rem; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; background: var(--surface); }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+th { color: var(--muted); font-weight: 600; font-size: 0.85rem; }
 tr:last-child td { border-bottom: 0; }
-footer { color: var(--muted); font-size: 0.9rem; margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem; }
 mark { background: #FBE6DC; color: #1E2329; padding: 0 2px; }
+@media (max-width: 480px) {
+  .summary { padding: 2px 18px 6px; }
+  th, td { padding: 9px 11px; }
+}
