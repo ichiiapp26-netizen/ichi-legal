@@ -17,7 +17,7 @@
 <script>
   // The store links go here at launch. Until then, this page says Ichi is coming soon.
   // Messages people already shared point at this page, so it is the only thing to change.
-  var STORES = { ios: '', android: '' };
+  var STORES = { ios: '', android: 'https://play.google.com/store/apps/details?id=com.ichii26.ichi' };
   (function () {
     var ua = navigator.userAgent || '';
     var target = /android/i.test(ua) ? STORES.android
@@ -49,7 +49,9 @@
     });
     if (any) {
       document.getElementById('stores').hidden = false;
-      document.getElementById('soon').remove();
+      var soon = document.getElementById('soon');
+      if (!STORES.ios) soon.querySelector('p').innerHTML = '<strong>Coming soon</strong> to the App Store.';
+      else soon.remove();
     }
   })();
 </script>
